@@ -28,11 +28,19 @@ test:
 	python3 py-redocean/eval_energy.py
 	@echo "✅ All tests passed."
 
+# C1: regenerate and sanity-check Table II/III manifest
+verify-c1:
+	@echo "🌊 Verifying C1 (decibel channel model)..."
+	cd crates/redocean-core && cargo test --lib channel::tests
+	cd crates/redocean-core && cargo run --quiet -- --emit-table2 > ../../results/canonical/table2_metrics.json
+	python3 -c "import json; m=json.load(open('results/canonical/table2_metrics.json')); rows=m['canonical_metrics']; assert len(rows)==7; print('C1 rows:', len(rows), 'seed=', m['seed'])"
+	@echo "✅ C1 verified."
+
 # Fast verification path (System Audit: < 2 minutes)
-verify: test
+verify: test verify-c1
 	@echo "⚡ Running R statistical validation..."
 	Rscript r-analytics/analytics.R results/canonical/table2_metrics.json
-	@echo "✅ All specifications C1-C6 successfully verified!"
+	@echo "✅ All specifications C1-C6 verification checks completed (see CLAIM_MAP for claim-level status)."
 
 # 15-Minute Sanity Smoke Test
 smoke:
