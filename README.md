@@ -12,7 +12,7 @@
 
 Underwater optical links experience steep physical decibel-scale path losses driven by seawater extinction, beam divergence, pointing jitter, and oceanic turbulence. Terrestrial protocol handshakes (>1.2 KB) suffer catastrophic packet error rates under these channel conditions. RedOcean provides an end-to-end framework combining:
 - **LO-AKA State Machine:** Ultra-compact 3-flight, 80-byte mutual authentication and key agreement engine built on NIST ASCON-128a.
-- **SIMD Decibel Physics:** Closed-form decibel-scale channel loss formulations across Jerlov seawater classifications (Pure Sea, Clear Ocean, Coastal Ocean, Turbid Harbor).
+- **Decibel Physics (C1):** Closed-form dB channel-loss formulation across Jerlov seawater classifications (Pure Sea, Clear Ocean, Coastal Ocean, Turbid Harbor), with deterministic Table II/III manifest generation (`make verify-c1`).
 - **Polyglot Verification Engine:** Coordinated Rust orchestrator, Protocol Buffers boundary contracts, Python telemetry ingestion, R analytics, and on-the-fly Lean 4 mechanized theorem proving.
 
 ---
@@ -40,7 +40,7 @@ RedOcean enforces strict root-level domain decoupling following **Design Dungeon
 flowchart TD
     subgraph Core["Rust Orchestrator (crates/redocean-core)"]
         EventLoop["Deterministic Event Loop (64-bit ns ticks)"]
-        ChannelSim["SIMD Decibel Physics (Beer-Lambert / Jitter / Turb)"]
+        ChannelSim["Decibel Physics (Beer-Lambert / Jitter / Turb)"]
         LoAkaSM["LO-AKA Protocol State Machine (3 Flights / 80 B)"]
     end
 
@@ -81,7 +81,7 @@ flowchart TD
 
 | Directory | Domain Role | Tech Stack | Notes |
 | :--- | :--- | :--- | :--- |
-| **`crates/redocean-core/`** | Discrete-event engine, SIMD decibel channel physics, protocol state machine | Rust (2021 edition) | Core simulator binary `redocean-sim` |
+| **`crates/redocean-core/`** | Discrete-event engine, decibel channel physics, protocol state machine | Rust (2021 edition) | Core simulator binary `redocean-sim` |
 | **`proto/`** | Language-neutral zero-copy IPC boundary contracts | Protocol Buffers (proto3) | Schema: `redocean_events.proto` |
 | **`py-redocean/`** | Parametric sweep harness and embedded energy profiling | Python 3.10+ (NumPy / SciPy) | Telemetry ingestion & energy models |
 | **`r-analytics/`** | Empirical survival modeling and statistical distributions | R (v4.2+) | Nonparametric fade modeling |
