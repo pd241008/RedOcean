@@ -30,3 +30,7 @@ In underwater optical wireless systems, path attenuation follows Beer-Lambert ex
 ## 🔄 Revisit When
 Never. Decibel scaling is standard across optical and marine communications engineering.
 
+## ✅ C1 Implementation Notes (2026-12)
+- `channel.rs` exposes parameterized APIs (`PointingConfig`, `TurbulenceConfig`, explicit `noise_figure_effective`) and deterministic Table II/III manifest generation via `redocean-sim --emit-table2`.
+- Baseline Table III PL rows are reproduced as $A_{ext}+A_{geom}$ (aligned/negligible fade). SNR/PER are derived by the same code path using an effective-noise calibration (see `LIMITATIONS.md`).
+

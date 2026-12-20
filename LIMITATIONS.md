@@ -13,6 +13,7 @@
 2. **Optical Channel Assumptions:**
    - **Turbulence Validity Range:** The log-normal fading distribution model is valid under weak-to-moderate scintillation ($\sigma_I^2 \le 0.40$) and link distances $d \le 30\text{ m}$. For strong oceanic turbulence regimes ($d > 50\text{ m}$), Gamma-Gamma or $K$-distribution formulations must be substituted.
    - **Line-of-Sight Alignment:** The mathematical pointing jitter model assumes a small-angle radial Rayleigh displacement. Catastrophic pointing loss occurs if AUV drift exceeds transceiver field-of-view ($\theta_e > \theta_{div} / 2$).
+   - **C1 SNR calibration (Table III baseline):** Canonical PL rows are reproduced deterministically as $A_{ext}+A_{geom}$ (negligible pointing/turbulence baseline). The electrical SNR column is generated from the closed-form noise model using an effective noise figure `NF_eff=150` as a single-parameter calibration for unmodeled front-end/ambient losses; the paper text cites component-level NF=4.8 dB but that value does not reproduce the published Table III SNR/PER cliff under the same PL. SNR/PER in `results/canonical/table2_metrics.json` are therefore model-derived (R2 deterministic) and should be read together with this assumption.
 
 3. **Modulation Scheme:**
    - Closed-form Bit Error Rate expressions are derived assuming intensity modulation with direct detection (IM/DD) On-Off Keying (OOK) and adaptive thresholding. Coherent modulation (e.g., QPSK/QAM) would alter the SNR conversion curve.
