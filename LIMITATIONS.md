@@ -21,4 +21,9 @@
 4. **Cryptographic Assumptions:**
    - LO-AKA assumes initial pre-shared master keys ($K_i$) are securely provisioned onto benthic sensor nodes prior to physical deployment.
    - Perfect Forward Secrecy (PFS) is guaranteed only for sessions completed prior to physical node capture and non-volatile memory extraction.
+   - The Rust protocol implementation is a **deterministic simulation stub** (not real ASCON-128a): it models message sizes, state transitions, PID rotation, freshness checks, and transcript binding for verification. It must not be interpreted as cryptographic implementation security.
+
+5. **Proof/Analytics Scope (C3/C5/C6):**
+   - Lean proofs verify symbolic invariants (freshness, nonce distinctness, key-binding/PID progression) over an abstract handshake model, not a full BAN-logic derivation and not side-channel/cryptographic soundness.
+   - R analytics computes deterministic summaries from canonical manifests (ECDF/survival proxies), not Monte Carlo sea-trial statistics.
 

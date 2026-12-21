@@ -37,9 +37,7 @@ verify-c1:
 	@echo "✅ C1 verified."
 
 # Fast verification path (System Audit: < 2 minutes)
-verify: test verify-c1
-	@echo "⚡ Running R statistical validation..."
-	Rscript r-analytics/analytics.R results/canonical/table2_metrics.json
+verify: test verify-c1 verify-protocol verify-energy verify-c5
 	@echo "✅ All specifications C1-C6 verification checks completed (see CLAIM_MAP for claim-level status)."
 
 # 15-Minute Sanity Smoke Test
@@ -49,6 +47,25 @@ smoke:
 	lean lean-correctness/RedOcean.lean
 	python3 py-redocean/eval_energy.py
 	@echo "✅ Smoke test completed successfully."
+
+# C2/C3/C6: protocol + Lean verification
+verify-protocol:
+	@echo "🔐 Verifying C2/C3/C6 (protocol + Lean)..."
+	cd crates/redocean-core && cargo test --lib protocol::tests
+	lean lean-correctness/RedOcean.lean
+	@echo "✅ Protocol/Lean verification completed."
+
+# C4: energy manifest verification
+verify-energy:
+	@echo "🔋 Verifying C4 (energy model)..."
+	python3 py-redocean/eval_energy.py
+	@echo "✅ C4 verified."
+
+# C5: manifest-derived statistical cross-check
+verify-c5:
+	@echo "📊 Verifying C5 (optical cliff / stats)..."
+	Rscript r-analytics/analytics.R results/canonical/table2_metrics.json
+	@echo "✅ C5 verified."
 
 # Local manuscript compilation (Optional, local only)
 paper:

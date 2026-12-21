@@ -29,3 +29,8 @@ Lean 4 compiles to native binary executables, allowing direct integration into t
 ## 🔄 Revisit When
 If proof extraction overhead hinders real-time hardware-in-the-loop sea-trial operations.
 
+## ✅ C3/C6 Implementation Notes (2026-12)
+- `lean-correctness/RedOcean.lean` proves symbolic invariants: freshness (`lo_aka_freshness`), nonce distinctness (`lo_aka_safety`), session-key binding (`lo_aka_key_binding`), and PID progression (`lo_aka_pid_progress`), plus a concrete accepted-trace witness.
+- Rust protocol tests enforce matching negative cases (PID mismatch, replay window, nonce collision) and exact 24/36/20-byte encoded sizes.
+- Scope is explicit: model-level mechanized checks, not full BAN logic or ASCON cryptographic soundness.
+
