@@ -117,7 +117,7 @@ fn run_smoke(seed: u64) {
     let mut session = LoAkaSession::new(1001, [0xAA; 16], 0xFEED);
     let f1 = session.generate_flight1(0x1234, 1700000000);
     let f2 = session.process_flight1_and_respond(&f1, 0x5678, 0xCAFE, 1700000001).unwrap();
-    let _f3 = session.process_flight2_and_finalize(&f2, 1700000002);
+    let _f3 = session.process_flight2_and_finalize(&f2, 1700000002).unwrap();
 
     println!("\n✅ LO-AKA Handshake successfully established session 1001 (next PID: 0x{:X})", session.current_pid);
     println!("Zero-loss cryptographic payload verification completed.");
